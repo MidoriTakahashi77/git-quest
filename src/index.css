@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+/* ─── Base ─── */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0a0a1a;
+  color: #e2e8f0;
+  font-family: "DotGothic16", monospace;
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: #0c0c2c; }
+::-webkit-scrollbar-thumb { background: #312e81; border-radius: 2px; }
+
+/* ─── Animations ─── */
+@keyframes msgIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+@keyframes ghostFloat {
+  0%, 100% { opacity: 0.25; transform: translateY(0); }
+  50% { opacity: 0.15; transform: translateY(-3px); }
+}
+
+@keyframes conflictFlash {
+  0%, 100% { background-color: rgba(239, 68, 68, 0.05); }
+  50% { background-color: rgba(239, 68, 68, 0.15); }
+}
+
+@keyframes bossAppear {
+  0% { transform: scale(0.5); opacity: 0; }
+  60% { transform: scale(1.1); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes shakeX {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
+@keyframes sparkle {
+  0%, 100% { opacity: 0; transform: scale(0); }
+  50% { opacity: 1; transform: scale(1); }
+}
+
+.animate-msg-in { animation: msgIn 0.2s ease-out; }
+.animate-fade-in { animation: fadeIn 0.3s ease-out; }
+.animate-slide-up { animation: slideUp 0.3s ease-out; }
+.animate-pulse-glow { animation: pulseGlow 1.5s ease-in-out infinite; }
+.animate-ghost-float { animation: ghostFloat 3s ease-in-out infinite; }
+.animate-conflict-flash { animation: conflictFlash 1s ease-in-out infinite; }
+.animate-boss-appear { animation: bossAppear 0.5s ease-out; }
+.animate-shake { animation: shakeX 0.3s ease-in-out; }
